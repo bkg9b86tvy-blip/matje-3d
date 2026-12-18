@@ -15,7 +15,7 @@ jobs:
       <uses-feature android:name="android.hardware.vr.headtracking" android:required="false"/>
       <application android:label="@string/app_name" android:icon="@drawable/icon" android:hasCode="true">
       <activity android:name=".MainActivity" android:exported="true">
-      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="com.oculus.intent.category.VR"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       </activity>
       <meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|quest3|quest3s"/>
       </application></manifest>
@@ -25,8 +25,23 @@ jobs:
       EOF
       cat > src/com/mustaf/matje3d/MainActivity.java <<'EOF'
       package com.mustaf.matje3d;
-      import android.app.Activity;import android.os.Bundle;import android.widget.TextView;import android.view.Gravity;
-      public class MainActivity extends Activity{protected void onCreate(Bundle b){super.onCreate(b);TextView t=new TextView(this);t.setText("Matje 3D\n\nMeta Quest\n\nAplikacioni u instalua direkt!");t.setTextSize(32);t.setGravity(Gravity.CENTER);setContentView(t);}}
+      import android.app.Activity;import android.os.Bundle;import android.widget.*;import android.content.Intent;import android.net.Uri;
+      public class MainActivity extends Activity{
+      EditText L,W,H;TextView out;
+      EditText field(String hint){EditText e=new EditText(this);e.setHint(hint);e.setTextSize(24);e.setInputType(8194);return e;}
+      double val(EditText e){try{return Double.parseDouble(e.getText().toString().replace(',','.'));}catch(Exception x){return 0;}}
+      protected void onCreate(Bundle b){super.onCreate(b);
+      ScrollView s=new ScrollView(this);LinearLayout v=new LinearLayout(this);v.setOrientation(1);v.setPadding(40,40,40,40);s.addView(v);
+      TextView title=new TextView(this);title.setText("Matje 3D");title.setTextSize(42);v.addView(title);
+      L=field("Gjatesia (m) p.sh. 4.5");W=field("Gjeresia (m) p.sh. 3.2");H=field("Lartesia (m) p.sh. 2.6");
+      v.addView(L);v.addView(W);v.addView(H);
+      Button calc=new Button(this);calc.setText("LLOGARIT DHOMEN");calc.setTextSize(24);v.addView(calc);
+      out=new TextView(this);out.setTextSize(26);v.addView(out);
+      calc.setOnClickListener(x->{double l=val(L),w=val(W),h=val(H);
+      out.setText(String.format("Siperfaqja e dyshemese: %.2f m2\nPerimetri: %.2f m\nSiperfaqja e mureve: %.2f m2\nVellimi: %.2f m3\nDiagonalja: %.2f m",l*w,2*(l+w),2*h*(l+w),l*w*h,Math.sqrt(l*l+w*w)));});
+      Button ar=new Button(this);ar.setText("HAP KAMEREN AR PER MATJE");ar.setTextSize(24);v.addView(ar);
+      ar.setOnClickListener(x->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://immersive-web.github.io/webxr-samples/immersive-ar-session.html"))));
+      setContentView(s);}}
       EOF
       echo iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADUElEQVR4nO3XPWieVQCG4fMlaZrYP/FvUBBEshbr6Kaou7hJQSQOLo5dHBxcRDuJIIh2cXCoIDhpFbEUxEUc4qA4qEMHoSDUn6ZpvxKHDkK6eZd8+HJd63mHZ7g5h3e2sXlpwH+1tOgB/L8JiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRrCx6wO23vjp7/YXD9xxdOrQ2e+uTK+e3ro0xtt65e+uX+e4YB1bG2Qs7H399ddEzJ2KCAZ18Yu37X+dnzm3fe2zp7Ct3nt/6fYxx/cY4efryGGP94Ozdl49u7+x++u3OopdOwQSfsLMXrn7w5fYYY+OB5fmN3T2n2zu7b3709/NPri1i2gRN8Aa6fGV3jHH6xSNPP7r60tt/3PrBjxfnD963vO+7pmmCAd106v0/zz2y+sxja9/8cH3P0crybH5jIaMmaIJP2KvPHV5eGmOMr7auPX589dYPjj+08tPF+X7PmqgJBnR4ffbUiYNjjBMPH/j5t71XzbE7ZqeePfTeZ9uLmDZBs43NS4vecJvdf9fSG5tHlmbj+ny89uFfNxv69zd+eZz5fPuL764teuZETDAg9tMEnzD2k4BIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkfwD4AxorKlvGCQAAAAASUVORK5CYII= | base64 -d > res/drawable/icon.png
       cat > build.sh <<'EOF'
