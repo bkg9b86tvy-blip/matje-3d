@@ -11,40 +11,40 @@ jobs:
       mkdir -p src/com/mustaf/matje3d res/values res/drawable build/classes build/dex
       cat > AndroidManifest.xml <<'EOF'
       <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mustaf.matje3d">
-<uses-sdk android:minSdkVersion="29" android:targetSdkVersion="32"/>
-<uses-feature android:name="android.hardware.vr.headtracking" android:required="false"/>
-<application android:label="@string/app_name" android:icon="@drawable/icon" android:hasCode="true">
-<activity android:name=".MainActivity" android:exported="true">
-<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="com.oculus.intent.category.VR"/></intent-filter>
-</activity>
-<meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|quest3|quest3s"/>
-</application></manifest>
+      <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="32"/>
+      <uses-feature android:name="android.hardware.vr.headtracking" android:required="false"/>
+      <application android:label="@string/app_name" android:icon="@drawable/icon" android:hasCode="true">
+      <activity android:name=".MainActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="com.oculus.intent.category.VR"/></intent-filter>
+      </activity>
+      <meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|quest3|quest3s"/>
+      </application></manifest>
       EOF
       cat > res/values/strings.xml <<'EOF'
       <resources><string name="app_name">Matje 3D</string></resources>
       EOF
       cat > src/com/mustaf/matje3d/MainActivity.java <<'EOF'
       package com.mustaf.matje3d;
-import android.app.Activity;import android.os.Bundle;import android.widget.TextView;import android.view.Gravity;
-public class MainActivity extends Activity{protected void onCreate(Bundle b){super.onCreate(b);TextView t=new TextView(this);t.setText("Matje 3D\n\nMeta Quest\n\nAplikacioni u instalua direkt!");t.setTextSize(32);t.setGravity(Gravity.CENTER);setContentView(t);}}
+      import android.app.Activity;import android.os.Bundle;import android.widget.TextView;import android.view.Gravity;
+      public class MainActivity extends Activity{protected void onCreate(Bundle b){super.onCreate(b);TextView t=new TextView(this);t.setText("Matje 3D\n\nMeta Quest\n\nAplikacioni u instalua direkt!");t.setTextSize(32);t.setGravity(Gravity.CENTER);setContentView(t);}}
       EOF
       echo iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADUElEQVR4nO3XPWieVQCG4fMlaZrYP/FvUBBEshbr6Kaou7hJQSQOLo5dHBxcRDuJIIh2cXCoIDhpFbEUxEUc4qA4qEMHoSDUn6ZpvxKHDkK6eZd8+HJd63mHZ7g5h3e2sXlpwH+1tOgB/L8JiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRrCx6wO23vjp7/YXD9xxdOrQ2e+uTK+e3ro0xtt65e+uX+e4YB1bG2Qs7H399ddEzJ2KCAZ18Yu37X+dnzm3fe2zp7Ct3nt/6fYxx/cY4efryGGP94Ozdl49u7+x++u3OopdOwQSfsLMXrn7w5fYYY+OB5fmN3T2n2zu7b3709/NPri1i2gRN8Aa6fGV3jHH6xSNPP7r60tt/3PrBjxfnD963vO+7pmmCAd106v0/zz2y+sxja9/8cH3P0crybH5jIaMmaIJP2KvPHV5eGmOMr7auPX589dYPjj+08tPF+X7PmqgJBnR4ffbUiYNjjBMPH/j5t71XzbE7ZqeePfTeZ9uLmDZBs43NS4vecJvdf9fSG5tHlmbj+ny89uFfNxv69zd+eZz5fPuL764teuZETDAg9tMEnzD2k4BIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkfwD4AxorKlvGCQAAAAASUVORK5CYII= | base64 -d > res/drawable/icon.png
       cat > build.sh <<'EOF'
       #!/bin/bash
-set -e
-BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-AJ=$(ls $ANDROID_HOME/platforms/android-*/android.jar | sort -V | tail -1)
-mkdir -p build/classes build/dex
-javac -cp $AJ -d build/classes src/com/mustaf/matje3d/MainActivity.java
-$BT/d8 --lib $AJ --output build/dex build/classes/com/mustaf/matje3d/MainActivity.class
-$BT/aapt2 compile --dir res -o build/res.zip
-$BT/aapt2 link -I $AJ --manifest AndroidManifest.xml -o build/unsigned.apk build/res.zip
-cd build/dex && zip -q ../unsigned.apk classes.dex && cd ../..
-$BT/zipalign -f 4 build/unsigned.apk build/aligned.apk
-keytool -genkeypair -keystore build/key.jks -storepass android -keypass android -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mustaf"
-$BT/apksigner sign --ks build/key.jks --ks-pass pass:android --key-pass pass:android --out Matje3D-MetaQuest.apk build/aligned.apk
-$BT/apksigner verify --verbose Matje3D-MetaQuest.apk
-
+      set -e
+      BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+      AJ=$(ls $ANDROID_HOME/platforms/android-*/android.jar | sort -V | tail -1)
+      mkdir -p build/classes build/dex
+      javac -cp $AJ -d build/classes src/com/mustaf/matje3d/MainActivity.java
+      $BT/d8 --lib $AJ --output build/dex build/classes/com/mustaf/matje3d/MainActivity.class
+      $BT/aapt2 compile --dir res -o build/res.zip
+      $BT/aapt2 link -I $AJ --manifest AndroidManifest.xml -o build/unsigned.apk build/res.zip
+      cd build/dex && zip -q ../unsigned.apk classes.dex && cd ../..
+      $BT/zipalign -f 4 build/unsigned.apk build/aligned.apk
+      keytool -genkeypair -keystore build/key.jks -storepass android -keypass android -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mustaf"
+      $BT/apksigner sign --ks build/key.jks --ks-pass pass:android --key-pass pass:android --out Matje3D-MetaQuest.apk build/aligned.apk
+      $BT/apksigner verify --verbose Matje3D-MetaQuest.apk
+      
       EOF
       bash build.sh
    - uses: actions/upload-artifact@v4
